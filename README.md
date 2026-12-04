@@ -1,70 +1,165 @@
-# 🌌 Gravity POS (Hunain Mart)
+# Gravity POS
 
-Welcome to **Gravity POS**, a premium, high-performance desktop Point of Sale and Inventory Management system. Designed with a stunning, modern aesthetic (Star Admin) and powered by an offline-first architecture, Gravity POS offers everything a modern business needs to scale.
+**Offline-first desktop point-of-sale and inventory management for independent retail businesses.**
 
-![Hunain Mart POS](flutter_01.png)
+Gravity POS is a Windows-focused desktop application built with Flutter and SQLite. It brings checkout, product and stock management, customer accounts, supplier records and business reporting into one locally operated system. Its offline-first design keeps core store operations available without depending on a continuously available cloud connection.
 
-## 🚀 Key Features
+The repository also contains a Flutter companion application and integrates with the separate RaiRoyals client-management and license service for client activation, device authorization and software update delivery.
 
-### 🛒 Advanced Point of Sale
-- **Robust Adaptive Cart**: A completely redesigned cart interface that scales beautifully across any window size. No more character wrapping or squeezed text.
-- **Precision Scanner Integration**: High-speed barcode scanning with bulk quantity support.
-- **Intelligent Search Overlay**: A global header search bar that allows you to find products and customers instantly from anywhere in the app.
-- **Dynamic Pricing**: Toggle between Retail and Wholesale pricing on the fly with automatic margin recalculations.
-- **Flexible Checkout**: Support for Cash, Card, and Credit sales. Integrated debt tracking for credit customers.
+## Product capabilities
 
-### 📊 Real-Time Analytics Dashboard
-- **Instant KPIs**: Track Revenue, Transactions, Credit collected, and Low Stock counts at a glance.
-- **Interactive Visualizations**: Deep-dive into sales trends with elegant line charts and category distribution donut charts.
-- **Top Performers**: Auto-generated lists of top-selling products and highest-performing categories.
-- **Report Export**: Generate detailed PDF reports with custom date ranges, ready for printing or digital sharing.
+### Point of sale
+- Product lookup and barcode scanning
+- Cart and checkout workflows
+- Retail and wholesale pricing
+- Cash, card and credit sale methods
+- Transaction records and receipt generation
+- Customer-linked credit tracking
 
-### 📦 Inventory & Stock Control
-- **Multilevel Management**: Manage categories, products, and variants (Size, Color, Unit) with a powerful repository-based system.
-- **Low Stock Alerts**: Automatic notifications for items falling below safety thresholds.
-- **Stock Movements**: Every gram or milliliter is tracked through a comprehensive movement ledger (IN, OUT, ADJUSTMENT).
+### Inventory and catalogue
+- Product and category management
+- Product variants and units of measure
+- Stock movement tracking for incoming, outgoing and adjustment activity
+- Low-stock visibility
+- Supplier and purchasing-related records
 
-### 👥 Customer & Credit Management
-- **Full Ledger Tracking**: View a complete history of credits and payments for every customer.
-- **WhatsApp Integration**: Quickly transition from POS to communication with integrated phone and contact fields.
-- **Debt Collection**: Specialized "Credits" screen to manage outstanding balances and collection due dates.
+### Customers and accounts
+- Customer profiles and transaction history
+- Credit ledger and payment collection
+- Outstanding balance visibility
+- Contact information for customer follow-up
 
-### ⚙️ Premium Settings & Branding
-- **Dynamic Store Branding**: Change your store name and watch the entire app (titles, sidebars, receipts) sync instantly.
-- **Triple Theme Support**: Toggle between **Light**, **Dark**, and the signature **Star Admin (Navy/Orange)** theme.
-- **Auto-Backups**: Peace of mind with automated SQLite database backups to your local storage.
+### Reporting and analytics
+- Revenue, cost and profit summaries
+- Sales trends and category performance
+- Top-selling products and categories
+- Date-range reporting
+- PDF report generation
 
-## 🛠️ Tech Stack
+### Desktop experience and operations
+- Adaptive desktop interface
+- Light, dark and Star Admin themes
+- Store branding settings
+- Local SQLite persistence
+- Database backup and restore support
+- Windows packaging and installer configuration
 
-- **Framework**: [Flutter](https://flutter.dev/) (Desktop)
-- **Database**: [SQLite](https://www.sqlite.org/index.html) (Offline-First, FFI)
-- **State Mgmt**: [Provider](https://pub.dev/packages/provider) (Clean Architecture)
-- **Visuals**: [Lucide Icons](https://lucide.dev/), [fl_chart](https://pub.dev/packages/fl_chart)
-- **Windows Integration**: [bitsdojo_window](https://pub.dev/packages/bitsdojo_window)
-- **PDF Engine**: [pdf](https://pub.dev/packages/pdf), [intl](https://pub.dev/packages/intl)
+Feature availability and calculations are defined by the implementation and the accompanying business-logic documentation.
 
-## 🏗️ Architecture
+## Connected client-management ecosystem
 
-Gravity POS follows a strict **Layered Clean Architecture**:
-1.  **Presentation Layer**: Custom-built widgets and UI controllers (Providers) using our premium design system.
-2.  **Application Layer**: Business logic providers that orchestrate data flow between UI and Repositories.
-3.  **Data Layer**: Encapsulated Repositories and SQLite DAOs to ensure data integrity and high performance.
+Gravity POS uses a separate RaiRoyals client-management system to support software licensing and client operations. The POS application and the RaiRoyals portals are maintained in separate repositories.
 
-## 📈 Business Logic & Metrics
+    Gravity POS (Windows desktop)
+           |
+           | License key + device ID + app version
+           v
+    RaiRoyals Backend (Express API)
+           |
+           +---- MongoDB client and license records
+           +---- Device binding and trial/access status
+           +---- Software update availability and delivery
+           +---- Feedback submission and attachments
+           ^
+           |
+    RaiRoyals Management Portal (React)
+           +---- Admin login and dashboard
+           +---- Client and license management
+           +---- Feedback management
+           +---- Software update management
 
-For detailed information on how we calculate Revenue, Net Profit, and Costs, please refer to our internal logic documentation:
-👉 [**Business Logic & Reports Guide**](business_logic_reports.md)
+During activation, the desktop client sends its license key, generated device identifier, application version and platform to the RaiRoyals /api/verify-license endpoint. The service checks the license, associates it with a device, returns the client's access/trial state and can provide update information when requested. The management portal gives the administrator an interface for maintaining client records, controlling access, reviewing feedback and publishing targeted or general software updates.
 
-## 🚦 Getting Started
+Related repositories:
+- [RaiRoyals Management Portal - Frontend](https://github.com/hussnainmuhammad8012/RaiRoyalsCode_frontend)
+- [RaiRoyals Management Portal - Backend](https://github.com/hussnainmuhammad8012/RaiRoyalsCode_Backend)
 
-### Prerequisites
-- Flutter SDK 3.x+
-- Windows Development Environment (C++ tools)
+## Companion mobile application
 
-### Installation
-1.  Enable Windows support: `flutter config --enable-windows-desktop`
-2.  Install dependencies: `flutter pub get`
-3.  Launch: `flutter run -d windows`
+The companion_app/ directory contains a Flutter mobile application designed to extend the desktop workflow.
 
----
-*Built with ❤️ for Hunain Mart.*
+- QR-based pairing with the desktop application
+- Local-network inventory management and stock adjustments
+- Wi-Fi connectivity and USB/ADB bridge support
+- Owner-facing sales and credit summaries
+- Notifications and scheduled business summaries through Firebase Cloud Messaging
+
+See the [Companion App guide](companion_app/README.md) for its modes and setup details.
+
+## Technology stack
+
+| Area | Technology |
+|---|---|
+| Desktop application | Flutter, Dart |
+| Local database | SQLite |
+| Data access | sqflite, sqflite_common_ffi |
+| State management | Provider |
+| Charts | fl_chart |
+| Reports and printing | pdf, printing |
+| Barcode support | barcode, barcode_widget |
+| Desktop integration | bitsdojo_window, tray_manager |
+| Companion mobile app | Flutter, Provider |
+| Push notifications | Firebase Cloud Messaging |
+| Client licensing service | Express 5, Node.js, MongoDB, Mongoose, JWT |
+| Management portal | React 18, Vite, React Router, Axios |
+
+## Architecture
+
+The desktop application is organized around a layered structure:
+
+1. **Presentation:** Flutter screens, reusable widgets and interaction components.
+2. **Application:** Providers and application services coordinate user actions and business workflows.
+3. **Domain and models:** Business entities and application-level data structures.
+4. **Data:** Repository/database access and SQLite persistence.
+5. **Integration:** Barcode, printing, PDF, desktop platform and RaiRoyals licensing services.
+
+The SQLite database is the local source of operational data for the desktop application. Versioned database migrations support schema evolution while retaining existing store records.
+
+## Getting started
+
+### Requirements
+- Windows 10/11 development environment
+- Flutter SDK compatible with the Dart SDK constraint in pubspec.yaml
+- Visual Studio with the Windows desktop C++ workload
+- Git
+
+### Run the desktop application
+
+    flutter doctor
+    flutter config --enable-windows-desktop
+    flutter pub get
+    flutter run -d windows
+
+### Build a Windows release
+
+    flutter build windows --release
+
+The repository includes Windows installer configuration in installer_script.iss. Review the installer paths and application version before producing a distributable package.
+
+### Companion app
+
+The companion application is a separate Flutter package under companion_app/.
+
+    cd companion_app
+    flutter pub get
+    flutter run
+
+Platform-specific Firebase configuration and mobile signing credentials must be supplied locally and must not be committed to the repository.
+
+## Business logic and operations documentation
+
+- [Business Logic & Report Calculations](business_logic_reports.md)
+- [Production Support & Data Reliability Guide](PRODUCTION_SUPPORT_GUIDE.md)
+- [Connectivity Guide](Connectivity_Guide.md)
+- [Units of Measure Guidelines](UOM_Guideline.md)
+- [Companion App Guide](companion_app/README.md)
+
+## Verification
+
+The project owner reports that the POS application has completed its functional testing and is considered complete. The repository includes a Flutter test directory and supporting operational documentation. Test results should be described in a CV or technical discussion according to the actual test activities performed, rather than inferred from the presence of test files.
+
+## Project
+
+Developed by **Hussnain Muhammad**.
+
+**Proprietary project.** The repository is published for portfolio and review purposes. Do not assume that public visibility grants permission to reuse, redistribute or commercially deploy the software.
