@@ -1,71 +1,116 @@
-# 📱 Utility Mart - Android Companion App
+# Gravity POS Companion App
 
-The Utility Mart Companion App is a powerful extension of the Windows Desktop POS system, designed to give shop owners and staff mobile control over inventory and real-time business insights.
+**Mobile companion for the Gravity POS desktop system.**
 
-## 🚀 Dual-Path Architecture
+The companion application extends the Windows POS workflow to mobile devices. It provides a local-network inventory mode for staff and an owner-facing reporting mode for monitoring store activity away from the counter.
 
-The app is split into two distinct modes to serve different roles within the business:
+The mobile app is maintained inside the Gravity POS repository under companion_app/.
 
-1.  **📦 Inventory Manager (Local Sync)**: Designed for staff to add products and adjust stock levels on the shop floor using Wi-Fi or USB connectivity.
-2.  **📊 Admin Dashboard (Internet Reporting)**: Designed for owners to monitor sales performance and receive automated closing reports from anywhere in the world.
+## Operating modes
 
----
+### Inventory Manager
 
-## 📦 Inventory Manager (Local Sync)
+Designed for staff working on the shop floor.
 
-### Features
-*   **Quick Pairing**: Connect to the Desktop POS instantly via QR code scanning.
-*   **Mobile Stock Adjustment**: Update product stock levels on the fly with a dedicated "Reason for Adjustment" field for better tracking.
-*   **Premium Product Management**: A tabbed "Add Product" interface that supports:
-    *   Barcode Scanning (continuous mode for high-speed entry).
-    *   Pricing (Cost, MRP, Wholesale, Retail).
-    *   Category selection synced from the desktop.
-*   **Real-time UI Sync**: Changes made on the mobile app reflect **instantly** on the Windows Desktop dashboard and inventory lists.
+- Pair a mobile device with the desktop POS by scanning a QR code
+- Connect over the local Wi-Fi network
+- Use the USB connection bridge with ADB port forwarding where configured
+- Add products and maintain product details
+- Scan barcodes during product entry
+- Adjust stock with a recorded adjustment reason
+- Reflect supported changes in the desktop application through the local API bridge
 
-### Connectivity
-*   **Wi-Fi Bridge**: Works on any local network (Port 8080).
-*   **USB Bridge (Ultra-Stable)**: Supports high-speed syncing via a USB cable using ADB reverse port forwarding—ideal for shops with unstable Wi-Fi.
+### Owner Dashboard
 
----
+Designed for owners who need a quick view of store performance.
 
-## 📊 Admin Dashboard (Internet Reporting)
+- View sales and transaction summaries
+- Monitor customer credit information
+- Review low-stock and overdue-credit alerts
+- Refresh available data from the desktop system
+- Receive scheduled business summaries through Firebase Cloud Messaging when configured
 
-### Features
-*   **Live KPIs**: View Today's Sales, Active Credits, and Transaction Counts at a glance.
-*   **Pull-to-Refresh**: Force a live update from the PC via the local network or internet.
-*   **Recent Alerts**: Integrated notifications for low stock and overdue customer credits.
-*   **Star Admin Theme**: Premium dark-mode aesthetics for clear visibility and a professional feel.
+## How it connects to the desktop POS
 
-### 🌐 Global Internet Reporting (FCM)
-*   **Anywhere Access**: Receive data regardless of your location using Google Firebase Cloud Messaging.
-*   **Closing Time Scheduler**: Configure a custom "Closing Time" (e.g., 8:00 PM) on the Desktop app. The PC will automatically send a full daily summary to your phone at that time.
-*   **Real Sales Data**: Payload includes Total Sales, Cash vs. Credit breakdown, Item Counts, and Profit reports.
+    Gravity POS (Windows)
+          |
+          +---- Local companion API
+          |        |
+          |        +---- Wi-Fi connection
+          |        +---- USB / ADB forwarding
+          |        +---- QR-based device pairing
+          |
+          +---- Business summary notifications
+                   |
+                   v
+             Firebase Cloud Messaging
+                   |
+                   v
+             Companion App
 
----
+The local inventory workflow is intended for devices connected to the same store network or configured USB bridge. Remote notifications use Firebase services and require the relevant project configuration.
 
-## ⚙️ Configuration & Setup
+## Technology stack
 
-### Desktop Settings (Windows)
-To manage the companion app connectivity, go to the **Settings > Companion App** tab on your Desktop POS:
+- Flutter and Dart
+- Provider for application state
+- HTTP client for communication with the desktop service
+- mobile_scanner for QR and barcode scanning
+- qr_flutter for pairing codes
+- Firebase Core and Firebase Cloud Messaging
+- flutter_local_notifications for local notifications
+- PDF and printing packages for supported report/export workflows
 
-1.  **Enable Local Server**: Toggles the Wi-Fi/USB bridge.
-2.  **QR Pairing**: Shows the pairing code for new devices.
-3.  **Session Duration**: Control how long mobile devices stay "paired" (8 hours to 1 week).
-4.  **Daily 9PM Summary**: Toggle automated FCM reporting.
-5.  **Closing Time (Report)**: Set your preferred time for the daily push notification.
-6.  **FCM Server Key**: Required for internet reporting (configured in `lib/core/services/fcm_service.dart`).
+## Project structure
 
-### Mobile Setup
-1.  Open the app and select your mode (**Inventory** or **Admin**).
-2.  If **Inventory**, scan the QR code displayed on the Windows Desktop settings.
-3.  Ensure the Android device and PC are on the same network (unless using FCM only).
+    lib/
+      Application and presentation code
+      Feature screens and reusable widgets
+      Services for local connectivity and notifications
+    android/
+    ios/
+    linux/
+    macos/
+    web/
+    windows/
 
----
+The platform folders reflect Flutter platform targets. Actual device capabilities depend on the configured platform build and required native services.
 
-## ✨ Visual Branding
-*   **Unified Icons**: Uses the same premium "Utility Mart" brand logo as the Windows app.
-*   **Consistent Experience**: Themes and color palettes are synchronized between platforms for a professional, cohesive business identity.
+## Requirements
 
----
+- Flutter SDK compatible with the Dart SDK constraint in pubspec.yaml
+- Android Studio or the relevant platform toolchain
+- A running Gravity POS desktop installation for local inventory pairing
+- Firebase project configuration for push notifications
 
-*Developed for Hunain Mart - Powered by Gravity POS Infrastructure.*
+## Run locally
+
+From the companion_app directory:
+
+    flutter pub get
+    flutter run
+
+For Android, connect a device or start an emulator before running the command. Platform-specific setup may be required for Firebase, notification permissions and USB debugging.
+
+## Desktop configuration
+
+The Windows POS application exposes companion connectivity settings. Depending on the installed version, these settings include:
+
+- Enabling the local companion server
+- Displaying a QR code for pairing
+- Configuring paired-session duration
+- Enabling scheduled reporting and selecting a closing time
+
+The desktop and mobile applications must use compatible versions of the local API contract.
+
+## Related documentation
+
+- [Gravity POS main project](../README.md)
+- [Connectivity Guide](../Connectivity_Guide.md)
+- [Production Support Guide](../PRODUCTION_SUPPORT_GUIDE.md)
+
+## Project
+
+Developed by **Hussnain Muhammad** as the mobile companion to Gravity POS.
+
+**Proprietary project.** Repository visibility does not grant permission to reuse, redistribute or commercially deploy the software.
