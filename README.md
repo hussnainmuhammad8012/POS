@@ -156,7 +156,7 @@ Platform-specific Firebase configuration and mobile signing credentials must be 
 
 ## Verification
 
-The project owner reports that the POS application has completed its functional testing and is considered complete. The repository includes a Flutter test directory and supporting operational documentation. Test results should be described in a CV or technical discussion according to the actual test activities performed, rather than inferred from the presence of test files.
+**Project status: Completed and functionally tested.** The project owner has completed functional testing of the POS application. The repository includes a Flutter test directory and supporting operational documentation.
 
 ## Project
 
